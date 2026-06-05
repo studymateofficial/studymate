@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyMate V1.1</title>
+<style>
+body{font-family:Arial;margin:0;background:#f4f7fb}
+header{background:#2563EB;color:#fff;padding:30px;text-align:center}
+.card{background:#fff;margin:15px;padding:20px;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.container{max-width:900px;margin:auto;padding:15px}
+button{padding:10px 15px;border:none;border-radius:8px;background:#2563EB;color:#fff;cursor:pointer}
+input,select{width:100%;padding:10px;margin:8px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>📚 StudyMate</h1>
+<p>Find Your NEET Study Partner</p>
+<button onclick="shareApp()">🚀 Share StudyMate</button>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>Grow The Community</h2>
+<p>Invite your friends preparing for NEET.</p>
+<input id="shareLink" value="https://your-future-domain.com" readonly>
+<button onclick="copyLink()">Copy Invite Link</button>
+<p id="shareStatus"></p>
+</div>
+
+<div class="card">
+<h2>Create Profile</h2>
+<input id="name" placeholder="Nickname">
+<select id="cls">
+<option>Class 11</option>
+<option>Class 12</option>
+<option>Dropper</option>
+</select>
+<input id="hrs" type="number" placeholder="Daily Study Target">
+<button onclick="saveProfile()">Save</button>
+<p id="msg"></p>
+</div>
+</div>
+
+<script>
+async function shareApp(){
+ const text="Join me on StudyMate and find a NEET study partner!";
+ const url=document.getElementById("shareLink").value;
+
+ if(navigator.share){
+   try{
+     await navigator.share({title:"StudyMate",text:text,url:url});
+   }catch(e){}
+ }else{
+   navigator.clipboard.writeText(url);
+   document.getElementById("shareStatus").innerText="Link copied.";
+ }
+}
+
+function copyLink(){
+ navigator.clipboard.writeText(document.getElementById("shareLink").value);
+ document.getElementById("shareStatus").innerText="Invite link copied.";
+}
+
+function saveProfile(){
+ localStorage.setItem("profile",JSON.stringify({
+   name:document.getElementById("name").value,
+   cls:document.getElementById("cls").value,
+   hrs:document.getElementById("hrs").value
+ }));
+ document.getElementById("msg").innerText="Profile saved.";
+}
+</script>
+</body>
+</html>
